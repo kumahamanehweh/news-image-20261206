@@ -1,5 +1,9 @@
 # Sunday 6 December 2026 in one picture
 
+[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/kumahamanehweh/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/kumahamanehweh/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+
 A one-page newspaper summing up Sunday 6 December 2026: 29 stories —
 3 illustrated leads, 10 small illustrated stories, 16 briefs — plus a
 numbers strip, a UTC timeline, a world map with numbered pins, a DATE
