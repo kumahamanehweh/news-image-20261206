@@ -260,7 +260,7 @@ LAND = [
 PINS = [  # (story number, x, y) in the map's 500x190 space
     (1, 420, 56), (2, 348, 76), (3, 78, 72), (4, 332, 82),
     (5, 326, 90), (6, 320, 98), (7, 282, 86), (8, 98, 56),
-    (9, 338, 94), (10, 276, 70), (11, 108, 50), (12, 242, 44),
+    (9, 338, 94), (10, 276, 70), (11, 108, 50), (12, 236, 100),
     (13, 256, 56),
 ]
 
@@ -286,10 +286,11 @@ LEADS = [
     {
         "n": 1, "kick": "CHINA · DISASTER", "tag": "CONFIRMED",
         "head": "26 die in tunnel fire", "art": "tunnel",
-        "body": ("A truck caught fire late Friday in the Jikeng tunnel, Fujian, "
-                 "trapping a bus behind it. 22 died at the scene, 4 more in "
-                 "hospital; 10 hurt. The driver is detained; Beijing will "
-                 "oversee the probe."),
+        "body": ("A truck tyre caught fire just before midnight Friday in the "
+                 "Jikeng tunnel, Fujian, trapping a bus behind it in thick "
+                 "smoke. 22 died at the scene, 4 more in hospital; 10 hurt. "
+                 "Five detained, including the driver; Beijing will oversee "
+                 "the probe."),
         "why": ("the deadliest road tunnel fire in years — a routine night "
                 "drive became a trap with no way out."),
         "src": "CCTV, Xinhua, AFP",
@@ -299,10 +300,11 @@ LEADS = [
         "head": "8 hostages executed at mine", "art": "mine",
         "body": ("Gunmen stormed Barrick's Reko Diq copper-gold camp on Friday "
                  "night, seizing about 30 workers. 8 were executed on "
-                 "Saturday — 1 Australian, 2 South African, 5 Pakistani. "
-                 "1,251 evacuated; all 7 gunmen killed."),
+                 "Saturday — 1 Australian, 2 South African, 5 Pakistani — "
+                 "and a soldier died retaking the camp. 1,251 evacuated; "
+                 "all 7 gunmen killed."),
         "why": ("the deadliest strike yet on Pakistan's flagship foreign "
-                "mine — a warning to every investor in Balochistan."),
+                "mine."),
         "src": "CNN, BBC",
     },
     {
@@ -357,11 +359,11 @@ SMALLS = [
      "head": "Mangione: “I am not a hero”", "icon": "gavel",
      "body": ("Court filing Sat: he apologised to the Thompson family."),
      "src": "CNN"},
-    {"n": 12, "kick": "TECH · SECURITY", "tag": "REPORTED",
-     "head": "AI labs: internet crypto has flaws", "icon": "lock",
-     "body": ("OpenAI and Anthropic: unreleased models found flaws in web "
-              "crypto."),
-     "src": "Engadget"},
+    {"n": 12, "kick": "BANJUL · ELECTION", "tag": "REPORTED",
+     "head": "Barrow leads Gambia count", "icon": "ballot",
+     "body": ("Early count Sun: Barrow 49%, Darboe 30%; 19% of votes "
+              "tallied. Results due tonight."),
+     "src": "The Alkamba Times"},
     {"n": 13, "kick": "GENEVA · CHESS", "tag": "CONFIRMED",
      "head": "Sindarov leads Gukesh 5½–3½", "icon": "chess",
      "body": ("Game 9 drawn Friday; Game 10 today. Gukesh plays White."),
@@ -379,11 +381,11 @@ NUMBERS = [
 
 TIMELINE = [
     "00:00 UTC — Turkish Cyprus polls open",
+    "03:00 UTC — Gambia count: Barrow leads, 19% in",
     "06:00 UTC — Gaza storm damage assessed",
     "09:00 UTC — Doha Forum continues",
     "13:00 UTC — F1 Abu Dhabi Grand Prix starts",
     "17:00 UTC — Sindarov–Gukesh Game 10",
-    "19:17 UTC Sat — Fort Hood execution carried out (1:17 p.m. CST)",
 ]
 
 SUBMAST = ("Fujian tunnel fire kills 26 · Reko Diq hostages executed · "
@@ -403,7 +405,7 @@ BRIEFS = [
     (24, "Waltz starts 1 Jan, before new Congress", "CNN"),
     (25, "Youngest F1 front row ever, avg age 21", "Sky"),
     (26, "N. Cyprus: CTP near 26 seats to rule", "polls"),
-    (27, "Chrome drops ECDSA keys Mar 2027", "Particle"),
+    (27, "AI models found flaws in web crypto", "Engadget"),
     (28, "Jobs −6,000 in Nov; Nasdaq −2.4% Fri", "BLS"),
     (29, "F-16 loss seen as likely shoot-down", "WaPo"),
 ]
@@ -411,14 +413,14 @@ BRIEFS = [
 DATE_CHECK = (
     "29 NOV: Spain's PP wins the election; Sánchez quits as Socialist "
     "leader · 4 DEC: Bitcoin falls under $50,000 · 3 DEC: Houthi missile "
-    "debris injures 4 in Riyadh · 2 DEC: NSA warns AI may crack encryption "
+    "debris injures 4 in Riyadh · 1–4 DEC: Papua riots kill 64; 11,000 flee "
     "· 1 DEC: Houthis fire 2 cruise missiles at Riyadh · 24 NOV: Dow first "
     "tops 50,000"
 )
 
 SOURCES_LINE = ("Sources: CCTV, Xinhua, AFP, CNN, BBC, AP, Reuters, WSJ, "
                 "US Army, SPA, Anadolu, CNA, FIDE, Formula1.com, "
-                "Save the Children, Engadget · Original drawings")
+                "Save the Children, Engadget, The Alkamba Times · Original drawings")
 
 FOOTER = ("All 29 stories occurred or broke on Sunday 6 December 2026 "
           "(any time zone). Illustrations are drawn editorial artwork.")
@@ -441,7 +443,7 @@ def paint_masthead(d):
     f = face(SERIF_B, 46)
     d.text(((PAGE_W - d.textlength(title, font=f)) / 2, 25), title, font=f,
            fill=(255, 255, 255))
-    sub = "EARLY EDITION · OVERNIGHT INTO SUNDAY · REPORTED BY 00:30 UTC"
+    sub = "EARLY EDITION · OVERNIGHT INTO SUNDAY · REPORTED BY 04:30 UTC"
     fs = face(SANS_B, 11)
     d.text(((PAGE_W - d.textlength(sub, font=fs)) / 2, 71), sub, font=fs,
            fill=GOLD)
