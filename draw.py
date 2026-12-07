@@ -150,34 +150,35 @@ def scene_mine(d, box):
 
 
 def scene_fort(d, box):
-    """Flag and courthouse columns for the execution story."""
+    """US flag beside a courthouse -- bold shapes that read at 300px."""
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     d.rectangle(box, fill=(226, 228, 232))
-    stripe_h = h * 0.56 / 7
-    for i in range(7):
+    # Flag: left half, full height, five thick stripes.
+    fx1 = x0 + w * 0.46
+    stripe_h = (y1 - y0 - 8) / 5
+    for i in range(5):
         col = (178, 34, 34) if i % 2 == 0 else (250, 250, 250)
-        d.rectangle([x0 + w * 0.06, y0 + h * 0.07 + i * stripe_h,
-                     x0 + w * 0.40, y0 + h * 0.07 + (i + 1) * stripe_h],
-                    fill=col)
-    d.rectangle([x0 + w * 0.06, y0 + h * 0.07, x0 + w * 0.18,
-                 y0 + h * 0.07 + 3 * stripe_h], fill=(36, 54, 120))
-    for px in (0.08, 0.12, 0.16):
-        for py in (0.11, 0.19):
-            d.ellipse([x0 + w * px, y0 + h * py, x0 + w * px + 4,
-                       y0 + h * py + 4], fill=(255, 255, 255))
-    base = y1 - h * 0.50
-    d.rectangle([x0 + w * 0.50, base, x1 - w * 0.04, y1 - h * 0.09],
-                fill=(210, 196, 168))
-    d.polygon([(x0 + w * 0.49, base), (x0 + w * 0.72, y1 - h * 0.72),
-               (x1 - w * 0.03, base)], fill=(150, 130, 104))
-    cx = x0 + w * 0.54
-    while cx < x1 - w * 0.10:
-        d.rectangle([cx, base + h * 0.04, cx + w * 0.03, y1 - h * 0.12],
+        d.rectangle([x0 + 4, y0 + 4 + i * stripe_h,
+                     fx1, y0 + 4 + (i + 1) * stripe_h], fill=col)
+    d.rectangle([x0 + 4, y0 + 4, x0 + 4 + (fx1 - x0 - 4) * 0.45,
+                 y0 + 4 + 3 * stripe_h], fill=(36, 54, 120))
+    for sx in (0.07, 0.13, 0.19):
+        for sy in (0.16, 0.34):
+            d.ellipse([x0 + w * sx, y0 + h * sy, x0 + w * sx + 4,
+                       y0 + h * sy + 4], fill=(255, 255, 255))
+    # Courthouse: right half, dark roof, white columns on stone.
+    cx0 = x0 + w * 0.52
+    base = y1 - h * 0.16
+    d.rectangle([cx0, base, x1 - 4, y1 - 4], fill=(120, 104, 84))
+    d.rectangle([cx0, base - h * 0.52, x1 - 4, base], fill=(210, 196, 168))
+    d.polygon([(cx0 - 2, base - h * 0.52), (x0 + w * 0.74, y0 + 6),
+               (x1 - 2, base - h * 0.52)], fill=(96, 84, 70))
+    col_x = cx0 + w * 0.03
+    while col_x < x1 - w * 0.10:
+        d.rectangle([col_x, base - h * 0.48, col_x + w * 0.045, base - 2],
                     fill=(250, 244, 230))
-        cx += w * 0.075
-    d.rectangle([x0 + w * 0.50, y1 - h * 0.10, x1 - w * 0.04,
-                 y1 - h * 0.05], fill=(120, 104, 84))
+        col_x += w * 0.105
 
 
 SCENES = {"tunnel": scene_tunnel, "mine": scene_mine, "fort": scene_fort}
@@ -258,9 +259,9 @@ LAND = [
 ]
 
 PINS = [  # (story number, x, y) in the map's 500x190 space
-    (1, 420, 56), (2, 348, 76), (3, 78, 72), (4, 332, 82),
-    (5, 326, 90), (6, 320, 98), (7, 282, 86), (8, 98, 56),
-    (9, 338, 94), (10, 276, 70), (11, 108, 50), (12, 236, 100),
+    (1, 420, 56), (2, 354, 68), (3, 78, 72), (4, 330, 74),
+    (5, 316, 86), (6, 304, 100), (7, 282, 86), (8, 92, 48),
+    (9, 344, 96), (10, 276, 70), (11, 116, 44), (12, 236, 100),
     (13, 256, 56),
 ]
 
@@ -309,13 +310,13 @@ LEADS = [
     },
     {
         "n": 3, "kick": "USA · JUSTICE", "tag": "CONFIRMED",
-        "head": "Fort Hood shooter executed", "art": "fort",
+        "head": "Fort Hood execution ends 65-year pause", "art": "fort",
         "body": ("Nidal Hasan, 56, was shot by a 14-soldier firing squad on "
                  "Saturday at Fort Hood, where he killed 13 people in 2009. "
                  "Pronounced dead 1:17 p.m. CST. First US military execution "
                  "since 1961."),
-        "why": ("it closes a 17-year case and ends a 65-year pause in "
-                "military executions."),
+        "why": ("the 2009 attack killed 13; the case ran 17 years, and no "
+                "US service member had been executed since 1961."),
         "src": "US Army, AP",
     },
 ]
